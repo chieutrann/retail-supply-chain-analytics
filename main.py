@@ -18,7 +18,7 @@ st.set_page_config(
 def load_system_assets():
     try:
         # Read the JSON metadata file
-        with open("models/model_metadata.json", "r") as f:
+        with open("./models/model_metadata.json", "r") as f:
             model_metadata = json.load(f)
             
         # Extract model path and nested metrics
@@ -34,7 +34,7 @@ def load_system_assets():
         
     except FileNotFoundError as e:
         # Graceful fallback if you haven't generated the JSON yet
-        st.warning("⚠️ `data/model_metadata.json` not found. Using default error margin.")
+        st.warning("⚠️ `models/model_metadata.json` not found. Using default error margin.")
         try:
             fallback_model = joblib.load("./models/xgboost_demand_model.pkl")
             return fallback_model, 2.0
@@ -48,7 +48,7 @@ def load_system_assets():
 @st.cache_data
 def get_dropdown_options():
     try:
-        df = pd.read_parquet("data/train.parquet")
+        df = pd.read_parquet("./data/train.parquet")
         stores = sorted(df["store_id"].unique().tolist())
         products = sorted(df["product_id"].unique().tolist())
         return stores, products
