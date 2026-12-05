@@ -10,8 +10,7 @@ import streamlit.components.v1 as components
 st.set_page_config(
     page_title="FreshRetail Demand", 
     page_icon=":material/analytics:", 
-    layout="wide",
-    theme = "light"
+    layout="wide"
 )
 
 # --- Load Data & Model Metadata ---
