@@ -11,7 +11,7 @@ st.set_page_config(
     page_title="FreshRetail Demand", 
     page_icon=":material/analytics:", 
     layout="wide",
-     theme="light"
+    theme = "light"
 )
 
 # --- Load Data & Model Metadata ---
