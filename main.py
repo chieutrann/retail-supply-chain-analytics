@@ -48,7 +48,7 @@ def load_system_assets():
 @st.cache_data
 def get_dropdown_options():
     try:
-        with open("data/dropdown_options.json", "r") as f:
+        with open("models/dropdown_options.json", "r") as f:
             options = json.load(f)
 
         return options["store_ids"], options["product_ids"]
