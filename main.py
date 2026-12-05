@@ -48,10 +48,10 @@ def load_system_assets():
 @st.cache_data
 def get_dropdown_options():
     try:
-        df = pd.read_parquet("./data/train.parquet")
-        stores = sorted(df["store_id"].unique().tolist())
-        products = sorted(df["product_id"].unique().tolist())
-        return stores, products
+        with open("data/dropdown_options.json", "r") as f:
+            options = json.load(f)
+
+        return options["store_ids"], options["product_ids"]
     except Exception:
         # Fallback for testing if parquet isn't loaded
         return [1, 2, 3], [1001, 1002, 1003, 1004, 1005]

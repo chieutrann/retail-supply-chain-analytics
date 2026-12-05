@@ -35,8 +35,6 @@ dist/
 
 # Local datasets and trained model artifacts
 data/*.parquet
-models/*.pkl
-
 # Editor and OS files
 .vscode/
 .idea/
