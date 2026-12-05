@@ -18,7 +18,7 @@ st.set_page_config(
 def load_system_assets():
     try:
         # Read the JSON metadata file
-        with open("data/model_metadata.json", "r") as f:
+        with open("models/model_metadata.json", "r") as f:
             model_metadata = json.load(f)
             
         # Extract model path and nested metrics
